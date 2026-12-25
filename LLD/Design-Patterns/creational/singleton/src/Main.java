@@ -1,6 +1,7 @@
 /*
 
-Double-Checked Locking Singleton Implementation
+Double-Checked Locking Singleton Implementation(if we need to pass arguments)
+otherwise BillPugh is the simplest one.
 
 When the singleton instance is accessed, the check for null is done without locking to improve performance.
 Only if the instance is null, synchronization is used to prevent multiple threads from creating separate instances.
@@ -25,6 +26,7 @@ public class Main {
     public static void main(String[] args) {
 
         // Accessing singleton
-        Singleton.getInstance();
+        BillPughSingleton billPughSingleton = BillPughSingleton.getInstance();
+        DoubleLockSingleton doubleLockSingleton = DoubleLockSingleton.getInstance("jdbc:mysql://localhost:3306/mydb");
     }
 }

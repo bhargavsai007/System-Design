@@ -7,22 +7,25 @@ In this case, other threads will see a different value for the attribute.
 The volatile keyword makes sure that threads always update the value of an attribute in main memory.
 */
 
-public class Singleton {
+public class DoubleLockSingleton {
 
-    private static volatile Singleton instance = null;
+    private final String dbUrl;
+    private static volatile DoubleLockSingleton instance = null;
 
-    private Singleton() {
-        System.out.println("Inside Singleton constructor");
+    private DoubleLockSingleton(String dbUrl) {
+
+        this.dbUrl = dbUrl;
+        System.out.println("Inside DoubleLockSingleton constructor");
     }
 
-    public static Singleton getInstance() {
+    public static DoubleLockSingleton getInstance(String dbUrl) {
 
         if(instance==null){
 
-            synchronized (Singleton.class){
+            synchronized (DoubleLockSingleton.class){
 
                 if(instance == null)
-                    instance = new Singleton();
+                    instance = new DoubleLockSingleton(dbUrl);
             }
         }
 
