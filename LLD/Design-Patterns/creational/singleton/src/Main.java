@@ -20,6 +20,7 @@ Pros:-
 
 Cons:-
     It's hard to unit-test the Singleton classes as we can't mock the objects.
+    It breaks the Single Responsibility Principle as it does main task like DB connection and managing its own creation.
 */
 
 public class Main {
