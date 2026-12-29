@@ -1,5 +1,7 @@
 # Creational patterns
 
+Creational design patterns describe how to create objects in a flexible way, without tying the code to how those objects are built.
+
 ## Decision tree
 
 ```text
